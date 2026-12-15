@@ -23,19 +23,44 @@ un système de détection d'intrusion (IDS) à base d'IA.
 
 Brochage détaillé : [`WIRING_PINS.pdf`](WIRING_PINS.pdf).
 
-## Contenu du dépôt
+## Organisation du dépôt
+
+Les sketches sont regroupés par **mission**.
+
+### 1. `1_vehicule/` — Véhicule tout-terrain (ECU)
 
 | Dossier | Description |
 |---------|-------------|
-| `CarDash/` | Tableau de bord VIEWE ESP32-S3 (LVGL) : réception CAN + cluster RPM/vitesse/frein |
-| `ecu_ps3_dash_test/` | ECU de test piloté à la manette PS3, émet les trames `0x100`/`0x200` (sans moteurs) |
-| `esp32_ps3_robot/` | Véhicule tout-terrain ESP32 (ECU) piloté à la manette PS3 : moteurs BTS7960 + diffusion CAN |
-| `esp32_attacker/` | Attaquant ESP32 (TWAI/SN65HVD230) — DoS, Fuzzy, Spoofing, pilotable via hotspot WiFi |
-| `esp32_attacker_mcp2515/` | Même attaquant en version MCP2515 (SPI) |
-| `uno_attacker_maxspeed/` | Attaquant Arduino Uno + MCP2515 : spoofing « vitesse max » de `0x100` |
-| `can_bus_test/` | Diagnostic du bus : envoie une trame/s et rapporte la santé du bus |
-| `test_ps3/` | Test minimal de connexion de la manette PS3 |
+| `ecu_esp32/` | Véhicule tout-terrain ESP32 (ECU) piloté à la manette PS3 : moteurs BTS7960 + diffusion CAN |
+| `ecu_test_sans_moteur/` | ECU de test à la manette PS3, émet les trames `0x100`/`0x200` sans moteurs |
+
+### 2. `2_dashboard_ids/` — Tableau de bord + IDS
+
+| Dossier | Description |
+|---------|-------------|
+| `dashboard_viewe/` | Tableau de bord VIEWE ESP32-S3 (LVGL) : réception CAN + cluster RPM/vitesse/frein |
+
+### 3. `3_attaquant/` — Attaquants
+
+| Dossier | Description |
+|---------|-------------|
+| `attaquant_esp32_twai/` | Attaquant ESP32 (TWAI/SN65HVD230) — DoS, Fuzzy, Spoofing, pilotable via hotspot WiFi |
+| `attaquant_esp32_mcp2515/` | Même attaquant en version MCP2515 (SPI) |
+| `attaquant_uno/` | Attaquant Arduino Uno + MCP2515 : spoofing « vitesse max » de `0x100` |
+
+### 4. `4_tests/` — Tests & diagnostic
+
+| Dossier | Description |
+|---------|-------------|
+| `test_bus_can/` | Diagnostic du bus : envoie une trame/s et rapporte la santé du bus |
+| `test_manette_ps3/` | Test minimal de connexion de la manette PS3 |
+
+### Autres
+
+| Élément | Description |
+|---------|-------------|
 | `docs/` | Analyse technique et étude des risques |
+| `WIRING_PINS.pdf` | Brochage détaillé |
 
 ## Attaques implémentées
 
