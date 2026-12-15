@@ -6,7 +6,7 @@ moteur sur **ESP32**, tableau de bord, attaquant) monté sur un **châssis tout-
 afin d'étudier les attaques sur le bus CAN — **DoS, Fuzzy, Spoofing** — et de préparer
 un système de détection d'intrusion (IDS) à base d'IA.
 
-> Document de cadrage : [`docs/Analyse_technique_et_etude_des_risques.docx`](docs/Analyse_technique_et_etude_des_risques.docx)
+> Document de cadrage : [`docs/Analyse_technique_et_etude_des_risques.pdf`](docs/Analyse_technique_et_etude_des_risques.pdf)
 
 ## Architecture
 
