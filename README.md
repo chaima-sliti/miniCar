@@ -1,9 +1,10 @@
 # Sécurité embarquée d'un véhicule connecté — bus CAN + IDS
 
-Maquette de véhicule connecté et banc d'essai de cybersécurité sur **bus CAN**.
-Le projet reconstitue un réseau automobile miniature (calculateur moteur, tableau
-de bord, attaquant) afin d'étudier les attaques sur le bus CAN — **DoS, Fuzzy,
-Spoofing** — et de préparer un système de détection d'intrusion (IDS) à base d'IA.
+Maquette de **véhicule tout-terrain connecté** et banc d'essai de cybersécurité
+sur **bus CAN**. Le projet reconstitue un réseau automobile miniature (calculateur
+moteur sur **ESP32**, tableau de bord, attaquant) monté sur un **châssis tout-terrain**,
+afin d'étudier les attaques sur le bus CAN — **DoS, Fuzzy, Spoofing** — et de préparer
+un système de détection d'intrusion (IDS) à base d'IA.
 
 > Document de cadrage : [`docs/Analyse_technique_et_etude_des_risques.docx`](docs/Analyse_technique_et_etude_des_risques.docx)
 
@@ -11,7 +12,7 @@ Spoofing** — et de préparer un système de détection d'intrusion (IDS) à ba
 
 | Rôle | Matériel | Transceiver / CAN |
 |------|----------|-------------------|
-| Calculateur (ECU) | Arduino Uno + MCP2515 ou ESP32 | TJA1050 / SN65HVD230 |
+| Calculateur (ECU) tout-terrain | ESP32 + SN65HVD230 | SN65HVD230 (TWAI intégré) |
 | Tableau de bord + IDS | Carte VIEWE ESP32-S3 (écran 7" tactile) | SN65HVD230 (TWAI intégré) |
 | Attaquant | ESP32 / ESP32-S3 | SN65HVD230 ou MCP2515 |
 
@@ -28,7 +29,7 @@ Brochage détaillé : [`WIRING_PINS.pdf`](WIRING_PINS.pdf).
 |---------|-------------|
 | `CarDash/` | Tableau de bord VIEWE ESP32-S3 (LVGL) : réception CAN + cluster RPM/vitesse/frein |
 | `ecu_ps3_dash_test/` | ECU de test piloté à la manette PS3, émet les trames `0x100`/`0x200` (sans moteurs) |
-| `esp32_ps3_robot/` | Robot/véhicule ESP32 à la manette PS3 avec moteurs BTS7960 + diffusion CAN |
+| `esp32_ps3_robot/` | Véhicule tout-terrain ESP32 (ECU) piloté à la manette PS3 : moteurs BTS7960 + diffusion CAN |
 | `esp32_attacker/` | Attaquant ESP32 (TWAI/SN65HVD230) — DoS, Fuzzy, Spoofing, pilotable via hotspot WiFi |
 | `esp32_attacker_mcp2515/` | Même attaquant en version MCP2515 (SPI) |
 | `uno_attacker_maxspeed/` | Attaquant Arduino Uno + MCP2515 : spoofing « vitesse max » de `0x100` |
@@ -49,8 +50,8 @@ Brochage détaillé : [`WIRING_PINS.pdf`](WIRING_PINS.pdf).
 ## Démarrage
 
 1. Ouvrir chaque sketch `.ino` dans l'IDE Arduino (ou Arduino CLI).
-2. Sélectionner la carte correspondante (ESP32-S3, ESP32 Dev Module, Arduino Uno).
-3. Régler le quartz du MCP2515 (8 ou 16 MHz) dans le code selon le module.
+2. Sélectionner la carte correspondante (ESP32-S3, ESP32 Dev Module).
+3. Pour un nœud attaquant MCP2515, régler le quartz (8 ou 16 MHz) dans le code.
 4. Câbler le bus (120 Ω aux extrémités, masse commune) puis téléverser.
 5. Moniteur série à **115200 bauds**.
 
