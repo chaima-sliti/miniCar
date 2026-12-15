@@ -1,0 +1,13 @@
+# Build / IDE
+build/
+*.bin
+*.elf
+*.hex
+*.map
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Temp
+*.tmp
+*~
